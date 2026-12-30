@@ -158,11 +158,11 @@
 
     <div class="feedback">
       <h2>💬 Feedback</h2>
-      <p>O jogo ainda tá em desenvolvimento. Achou um erro ou tem uma ideia de puzzle novo?
-      Escreve aqui, copia e manda pro senhor smile.</p>
-      <textarea id="fbText" placeholder="Ex.: o puzzle do Eclipse no difícil tá impossível 😅 / faz um puzzle novo na floresta..."></textarea>
+      <p>O jogo ainda tá em desenvolvimento. Escreve aqui o que você quer no jogo ou o que
+      está acontecendo, copia o feedback e envia para o Muse.</p>
+      <textarea id="fbText" placeholder="Escreva aqui o que você quer no jogo ou o que está acontecendo... Ex.: faz um puzzle novo na floresta / o puzzle do Eclipse no difícil tá impossível 😅"></textarea>
       <button class="btn primary" id="fbCopy" type="button">📋 Copiar feedback</button>
-      <div id="fbMsg">✅ Feedback copiado! Agora é só colar e mandar.</div>
+      <div id="fbMsg">✅ Feedback copiado! Agora é só colar e enviar para o Muse.</div>
     </div>
 
     <footer>SmilePhantom Games · Luis as SmilePhantom + Eclipse, o fantasma branco 👻<br>Smile is forever 🌙</footer>
@@ -481,7 +481,7 @@
   /* ---------- feedback (copiar pra mandar) ---------- */
   $("fbCopy").addEventListener("click",function(){
     var txt=$("fbText").value.trim();
-    var msg="🧩 Feedback Quebra-Cabeças SmilePhantom: "+(txt||"(sem texto)");
+    var msg="para senhor smile\n"+(txt||"[escreva aqui o que você quer no jogo ou o que está acontecendo]")+"\nEnvia para o Muse";
     function done(){ $("fbMsg").style.display="block"; }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(msg).then(done,function(){ fallback(); });
